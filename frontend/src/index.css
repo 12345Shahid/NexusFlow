@@ -1,0 +1,55 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #5500ff; /* Purple text */
+  background-color: #39ff14; /* Neon Green background */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #39ff14;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  color: #ff00ff; /* Magenta headings */
+}
+
+button {
+  border-radius: 8px;
+  border: 4px solid #0000ff; /* Blue border */
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #ffff00; /* Yellow button */
+  color: #ff0000; /* Red text */
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+  background-color: #ff00ff; /* Magenta hover */
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    background-color: #00ffff; /* Cyan input */
+    color: #000000;
+    border: 2px dashed #ff0000;
+}

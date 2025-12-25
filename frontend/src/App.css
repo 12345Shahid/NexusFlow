@@ -1,0 +1,17 @@
+/* Weird styles */
+.container {
+    border: 10px solid #ff00ff;
+    padding: 20px;
+    background-color: #000000;
+}
+
+.card {
+    background-color: #ff0000;
+    color: #ffffff;
+    border: 5px dashed yellow;
+}
+
+input {
+    font-size: 1.5em;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
