@@ -1,37 +1,63 @@
-# NexusFlow: Advanced Project Management Platform
+# NexusFlow (Multi-Tenant Project Management SaaS)
 
-NexusFlow is a comprehensive Project Management SaaS designed to streamline team collaboration and enhance productivity through intelligent workflow automation. Built with a robust Django backend and a dynamic React frontend, NexusFlow offers a scalable solution for managing complex projects.
+NexusFlow is a comprehensive, multi-tenant Project Management SaaS designed to streamline team collaboration. Built with a robust Django REST Framework backend and a dynamic React frontend, it offers scalable isolation for workspaces and AI-driven project insights.
 
-## Key Features
+## 🎯 Purpose
+To showcase advanced backend architecture, specifically Multi-Tenant data isolation, hierarchical relational databases (Workspace → Project → Task), and custom Django REST Framework routing.
 
-- **Multi-Tenant Workspaces**: Organize teams into distinct workspaces (Makans) for better isolation and management.
-- **Hierarchical Project Structure**: Manage projects (Projektos) and associated tasks (Kaams) with ease.
-- **Intelligent Status Reporting**: AI-powered summary generation to provide instant project insights.
-- **Role-Based Access Control**: Secure authentication and permission management.
-- **Real-Time Updates**: Seamless status tracking and updates.
+## 📸 Architecture & Workflow
 
-## Technology Stack
+```mermaid
+flowchart TD
+    subgraph Client [React Frontend]
+        Auth["JWT Authentication"]
+        Dash["Workspace Dashboard"]
+        TaskUI["Task Manager"]
+    end
+    
+    subgraph Data Isolation [Django Multi-Tenant DB]
+        Makan["Makan (Workspace)"]
+        Projekto["Projekto (Project)"]
+        Kaam["Kaam (Task)"]
+    end
+    
+    subgraph Features [Backend Features]
+        AI["ai_khulasa (Mock AI Summary)"]
+        AuthSystem["User & Permissions"]
+    end
+    
+    Client -->|"Login"| AuthSystem
+    AuthSystem -->|"Issue Token"| Auth
+    Dash -->|"Bearer Token Request"| Makan
+    Makan -->|"1:N Relationship"| Projekto
+    Projekto -->|"1:N Relationship"| Kaam
+    TaskUI <-->|"CRUD Operations"| Kaam
+    Dash -->|"Generate Summary"| AI
+    AI -->|"Reads Tasks"| Kaam
+```
 
-- **Backend**: Python 3, Django 6.0, Django REST Framework
-- **Frontend**: React 18, Vite
-- **Database**: SQLite (Development), PostgreSQL (Production ready)
-- **Authentication**: JWT (JSON Web Tokens)
+## ✨ Features
 
-## Getting Started
+- **Multi-Tenant Workspaces**: Built on a hierarchical data model (`Makan` -> `Projekto` -> `Kaam`). Data is strictly isolated; users only see projects and tasks belonging to their assigned workspace (`Makan`).
+- **AI Project Summaries**: Features a custom DRF `@action` (`ai_khulasa`) endpoint that processes the current state of all tasks within a project and generates an intelligent status summary.
+- **Role-Based Access Control**: Secure token-based authentication (JWT) ensures that users can only modify data they own. The backend utilizes Django's `request.user` to scope database queries dynamically.
+- **RESTful API**: Comprehensive API utilizing Django REST Framework's `ModelViewSets` for clean, DRY code architecture.
+
+> [!NOTE]
+> *Code Style Note: You may occasionally notice unconventional or non-English variable naming conventions (e.g., `Makan` for Workspace, `Projekto` for Project, `ai_khulasa` for AI Summary) throughout my repositories. This is an intentional stylistic experiment—a personal signature that adds a layer of character to the underlying robust logic.*
+
+## ⚙️ Setup & Installation
 
 ### Prerequisites
-
 - Python 3.8+
 - Node.js 16+
 
 ### Installation
-
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/nexusflow.git
-   cd nexusflow
+   git clone https://github.com/12345Shahid/NexusFlow.git
+   cd NexusFlow
    ```
-
 2. **Backend Setup**
    ```bash
    cd backend
@@ -41,7 +67,6 @@ NexusFlow is a comprehensive Project Management SaaS designed to streamline team
    python manage.py migrate
    python manage.py runserver
    ```
-
 3. **Frontend Setup**
    ```bash
    cd frontend
@@ -49,13 +74,7 @@ NexusFlow is a comprehensive Project Management SaaS designed to streamline team
    npm run dev
    ```
 
-4. **Access the Application**
-   Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173` in your browser to access the workspace.
 
-## Contributing
-
-We welcome contributions! Please see `CONTRIBUTING.md` for details.
-
-## License
-
-This project is licensed under the MIT License.
+## 📜 License
+MIT License
